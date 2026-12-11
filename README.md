@@ -99,6 +99,15 @@ For source-based local development, `npm run seed:admin` creates an administrato
 | `npm run typecheck` | Run TypeScript checks |
 | `npm run lint` | Run ESLint |
 
+## Documentation
+
+| Task | Guide |
+| --- | --- |
+| Prepare a laptop demonstration | [Installation guide](docs/DEMO_INSTALL_LAPTOP.md) and [demo checklist](docs/DEMO_CHECKLIST.md) |
+| Choose a database maintenance procedure | [Database operations](docs/OPERATIONS.md) and [managed installer](docs/SELF_CONTAINED_INSTALLER.md) |
+| Handle an unpaid or externally settled refund | [Refund states and operator procedures](docs/REFUNDS.md) |
+| Validate a build or a store pilot | [Testing](docs/TESTING.md), [Windows packaging](docs/PACKAGING.md), and [pilot checklist](docs/PILOT_CHECKLIST.md) |
+
 ## Architecture
 
 The Electron main process hosts application lifecycle logic and connects to the local PostgreSQL database through the application's backend modules. The React renderer displays the user interface. The preload layer provides a controlled IPC bridge between the renderer and the main process.
