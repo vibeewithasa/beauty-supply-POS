@@ -67,6 +67,10 @@ If PostgreSQL is down or refuses the stored credentials, the setup window opens 
 
 The administrator PIN is checked in the main process and is never stored or logged. **Login and administrator authorization use one shared installation-wide attempt budget**, not two independent counters. Five failed PIN checks across either path cause an initial 30-second lock, with increasing lock duration up to 15 minutes; a successful login does not restore attempt credit. The state persists across app restarts and resets after 15 quiet minutes. If locked out, wait rather than restarting the PC to try to evade the limit. See `docs/REFUNDS.md` and `docs/STATUS.md`.
 
+### Cash-count discrepancy rehearsal
+
+On demonstration data, open a register with a known float and record one cash sale and one card sale. Before closing, write down the expected physical cash. In one rehearsal, enter a counted amount below that total. In a separate session, enter an amount above it. Compare the signed difference across the saved close, its CSV and the printable summary. The screen and printable summary label the result `Faltante` or `Sobrante`. The CSV records the signed amount in its `Diferencia` row. Check that the card sale appears in the payment breakdown while the expected physical cash follows the drawer movements.
+
 ## 4. Backups and recovery
 
 ```bash
