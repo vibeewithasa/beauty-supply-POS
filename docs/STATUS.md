@@ -145,3 +145,7 @@ Documentation-only corrections do not rerun the test suites. For a new release, 
 ## Evidence for operator acceptance
 
 Keep the automated suite verdict, physical Windows installation result, hardware acceptance and operator training as distinct records. A successful simulated scanner event or CDP touch interaction does not establish that the owner's actual reader or touchscreen is compatible. Record the exact build and device configuration for each manual sign-off; existing release limitations remain in effect.
+
+## Interpreting exported CSV files
+
+Exports from Reports identify the selected date range in `reporte-<from>_<to>.csv`. Cash History exports identify the register session in `corte-de-caja-<id>.csv`. When checking an export, record the source screen along with the date range or session ID, then compare the original CSV's headings and figures with that screen. Keep the original download if opening it in a spreadsheet changes the display of dates or amounts.
