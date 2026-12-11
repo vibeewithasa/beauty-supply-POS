@@ -84,6 +84,10 @@ El POS **no se conecta a la terminal bancaria**: marcar `PAGADO POR TARJETA` es 
 
 Si la terminal está desconectada, la operación se rechazó o el resultado es incierto, **no confirmar un reembolso pagado** solo para terminar la pantalla: mantenerlo pendiente, reconciliar primero con el proveedor y verificar el historial del POS antes de cualquier reintento. Una vez confirmado externamente, registrar la forma de pago y obtener autorización mediante PIN administrativo; si la respuesta del POS se pierde, investigar su estado y reutilizar el **mismo `operationId`** para la misma operación, nunca entregar dinero dos veces. Este procedimiento requiere decisión del dueño y pruebas en la terminal real; las suites automatizadas solo simulan el canal externo.
 
+### Reconciliar un reembolso de tarjeta al cierre
+
+Empieza con el folio de la venta y el importe exacto de la devolución. En el registro de la terminal, identifica la operación de reembolso y su hora. En el POS, verifica que el folio y el importe correspondan a la devolución con estado `PAGADO POR TARJETA`. Una devolución parcial debe conciliar por su propio importe. Si falta el comprobante de la terminal, el administrador debe resolver la diferencia con el responsable del cobro antes de intentar otra operación. Guarda la referencia de la terminal en el registro de conciliación y omite datos de tarjeta.
+
 ## Concurrency and idempotency
 
 Lock order, shared by every flow: operation advisory lock -> cash session -> sale -> sale_items (ascending id) -> products (ascending id)
