@@ -131,6 +131,10 @@ migrations and the schema fingerprint. If anything fails it drops only the datab
 
 To use a recovered copy with an **externally managed** PostgreSQL: stop the POS, restore into a NEW database, then point `DATABASE_URL` (or development `.env`) to the new database name. For a packaged app using `%APPDATA%\Beauty POS\config.json`, **do not edit the protected JSON or try to replace its encrypted password manually**: start `"Beauty POS.exe" --reconfigure`, enter and test the recovered database credentials through the setup window, then restart and verify the data. For the current **self-contained 0.8.2 managed instance**, use its own **Maintenance** backup/recovery procedure rather than assuming these external-connection commands work. A dump restored into a separate external database does **not** automatically reconnect the managed installation; keep both instances and their data paths distinct, confirm the correct recovery flow in `docs/SELF_CONTAINED_INSTALLER.md`, and verify the copy before changing configuration. **Keep the old database** until recovery has been verified; deletion is a separate manual decision.
 
+#### Validate a restored copy before switching the connection
+
+Have the operator identify one known sale and one closed register session from before the backup. In the separately restored database, compare their timestamps, amounts and payment methods with the original records. Check that the restored copy's latest known transaction fits the backup time. Record the source database, restore target and checks performed while the application still points to the original database.
+
 ### If something goes wrong
 
 | Situation | What to do |
