@@ -83,6 +83,10 @@ The package configuration now declares **version `0.8.2`**. The original 0.8.0/0
 * Tests that need the installer: `npm run test:installer-app` (extracts it and drives the wizard through the real UI), `npm run test:demo` (the external-PostgreSQL rehearsal), both without installing anything.
   The NSIS install/uninstall themselves still require a real Windows machine.
 
+### Windows artifact record
+
+For a handoff, record the Git revision, build command, artifact path, file size and SHA-256 of the installer. Record separately which checks used the unpacked application, contents extracted from the installer or a clean Windows installation. Keep that record beside the installer so a later build with the same filename can be matched to its own evidence.
+
 ## Release-signing handoff (not executed)
 
 A packaging build completing successfully is **not a signed release**. Before any distribution to a real store, the release owner needs to identify the exact executable and NSIS installer produced for that build, verify their **publisher signatures separately**, register the build identifier and SHA-256 and arrange a safe delivery channel. On the **Windows build machine**, after a reviewed signing operation, a technician can inspect the actual files with PowerShell:
