@@ -197,3 +197,7 @@ Installations made by the 0.8.0 installer own a PostgreSQL that nobody else uses
   has two hashes. The startup check recognises a migration by its raw, LF and CRLF hashes (only line endings are normalised: any other edit is still refused), and `.gitattributes`
   keeps `drizzle/*.sql` and `drizzle/meta/*.json` as LF on every checkout. This was found by the final validation (a copy of the real data was suddenly "behind" after a fresh checkout
   produced CRLF files) and is covered by unit tests and by `test:legacy`.
+
+## Backup handoff record
+
+Record the application version, installation mode, backup creation time, archive filename, summary filename, SHA-256 verification result and independent storage location. Keep this record separate from the live data directory and omit credentials and PINs. A copied archive is not a completed restore rehearsal; record the isolated restore result separately.
