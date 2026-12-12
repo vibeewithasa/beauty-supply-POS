@@ -92,3 +92,7 @@ Las pruebas automatizadas de devolución ejercitan PostgreSQL y las ventanas de 
 ## F. Ensayo de aislamiento del carrito
 
 Con usuarios y mercancía ficticios, agrega dos líneas, navega a Historial y vuelve a Vender; comprueba que siguen presentes. Cierra sesión y entra como otro vendedor: el carrito debe iniciar vacío. Repite cerrando y abriendo la aplicación, porque el carrito no se guarda en disco. Registra cada resultado por separado; no se ha ejecutado esta prueba manual.
+
+## G. Distinguir SKU y código de barras
+
+En una demostración aislada, crea un producto sin código de barras, comprueba su SKU automático y localízalo escribiendo ese SKU. En otro producto ficticio con código de barras aprobado para la prueba, usa el lector y compara el resultado con la búsqueda manual. Registra el modelo del lector y cualquier sufijo Enter que emita. No cambies SKU existentes ni uses un catálogo real para este ensayo.
