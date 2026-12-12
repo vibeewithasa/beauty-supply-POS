@@ -126,3 +126,7 @@ El instalador no se publica en GitHub ni se distribuye desde el repositorio; se 
 * La instancia de PostgreSQL no es un servicio de Windows: arranca al abrir la aplicación y se detiene al cerrarla. No hay respaldos programados para esta instancia (se hacen desde Mantenimiento).
 * El icono "EL" es provisional; los datos comerciales (logotipo, dirección, teléfono, RFC) los define el dueño en *Configuración*.
 * Impresora, lector de códigos y terminal bancaria sin probar con equipo físico.
+
+## Cambio de cuenta de Windows
+
+Antes de entregar la laptop, identifica qué cuenta de Windows realizó la instalación. La configuración protegida para esa cuenta no se vuelve portable copiando su archivo a otro perfil. Si el operador usará una cuenta distinta, planifica una instalación o recuperación autorizada con el técnico y respaldos verificados; no compartas contraseñas administrativas ni borres el perfil original para intentar resolverlo.
