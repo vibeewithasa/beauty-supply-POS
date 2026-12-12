@@ -96,3 +96,7 @@ Con usuarios y mercancía ficticios, agrega dos líneas, navega a Historial y vu
 ## G. Distinguir SKU y código de barras
 
 En una demostración aislada, crea un producto sin código de barras, comprueba su SKU automático y localízalo escribiendo ese SKU. En otro producto ficticio con código de barras aprobado para la prueba, usa el lector y compara el resultado con la búsqueda manual. Registra el modelo del lector y cualquier sufijo Enter que emita. No cambies SKU existentes ni uses un catálogo real para este ensayo.
+
+## H. Ensayo de reimpresión de un ticket
+
+Con una venta ficticia ya registrada, localiza su folio en Historial, abre la vista previa y solicita una reimpresión en el equipo de prueba. Compara folio, artículos y total con la venta original y verifica que no se creó otra venta ni otro movimiento de caja. Si no hay impresora, marca la impresión física como pendiente aunque la vista previa funcione.
