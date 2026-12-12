@@ -88,3 +88,7 @@ Las pruebas automatizadas de devolución ejercitan PostgreSQL y las ventanas de 
 * La impresión real, el lector y la terminal bancaria no se han probado con equipo físico.
 * No es la distribución comercial: faltan decisiones de producto pendientes (ver `docs/STATUS.md`).
 * La base de datos no es un servicio de Windows ni tiene respaldos programados: se enciende con la aplicación y los respaldos se hacen desde Mantenimiento.
+
+## F. Ensayo de aislamiento del carrito
+
+Con usuarios y mercancía ficticios, agrega dos líneas, navega a Historial y vuelve a Vender; comprueba que siguen presentes. Cierra sesión y entra como otro vendedor: el carrito debe iniciar vacío. Repite cerrando y abriendo la aplicación, porque el carrito no se guarda en disco. Registra cada resultado por separado; no se ha ejecutado esta prueba manual.
