@@ -73,6 +73,14 @@ On demonstration data, open a register with a known float and record one cash sa
 
 ## 4. Backups and recovery
 
+Choose the procedure for the installed database before taking a backup or attempting a restore.
+
+### Self-contained installation
+
+Open `"Beauty POS.exe" --manage` (or `resources\tools\Mantenimiento.cmd`) and select **Crear respaldo ahora**. Copy the `.dump` and its `.summary.json` together to independent storage and record the verification. Maintenance has no restore button. For a recovery rehearsal, have a technician restore the verified archive into a new, separate database using the repository tooling. A restore does not reconnect the managed installation. Preserve its existing data and follow [the managed-instance recovery notes](OPERATIONS.md#the-dedicated-instance-of-the-self-contained-installer).
+
+### External PostgreSQL
+
 ```bash
 npm run db:backup -- --out "D:\Respaldos POS" --label diario --keep 14 --second-copy "E:\Copia externa"
 ```
