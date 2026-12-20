@@ -21,7 +21,7 @@ database is ever written to, overwritten or dropped.
 | `npm run typecheck` | TypeScript, no emit | no |
 | `npm run lint` | ESLint (strict on backend/IPC/scripts/tests, lighter on the renderer) | no |
 | `npm run build` | tsup (main, preload) + Vite (renderer) | no |
-| `npm run test:unit` | pure unit tests (`e2e/unit`), Node type stripping | no |
+| `npm run test:unit` | pure unit tests (`e2e/unit`), Node type stripping; see the clean-checkout note below | no |
 | `npm run test:security` | IPC authorization, sessions, origins, windows | yes |
 | `npm run test:e2e` | UI flows: login, dashboard, stock, cash, sales | yes |
 | `npm run test:integration` | sales/cash/inventory integrity, concurrency, rollback | yes |
@@ -54,6 +54,17 @@ database is ever written to, overwritten or dropped.
 | `npm run test:ops` | verified backups, restore into a new database (row-by-row comparison), retention, safe errors, Task Scheduler wrapper, least-privilege role (OPS-14: it can draw product SKUs from the id sequence and cannot rewind or alter it) | yes |
 | `npm run test:all` | unit + development Electron suites selected by `e2e/run.mjs all` + migrations + ops + legacy + installer provisioning; **not** standalone `test:packaged`, `test:installer-app` or `test:demo` | yes |
 | `npm run db:precheck` | read-only pre-flight for the integrity migrations (see below) | DB only |
+
+### Unit tests in a clean checkout
+
+In PowerShell, create the ignored artifacts directory before running the unit suite:
+
+```powershell
+New-Item -ItemType Directory -Path e2e-artifacts -Force | Out-Null
+npm run test:unit
+```
+
+The ignore-rule test runs `git check-ignore` on `e2e-artifacts` itself. The rule in `.gitignore` applies to directories, so an absent `e2e-artifacts` path in a fresh checkout can produce a false failure. This preparation also applies before running `npm run test:all` in a new checkout.
 
 ## What `test:all` does not certify
 
